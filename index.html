@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Smart Fitness & Study Tracker</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 25px;
+      width: 340px;
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+      color: white;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    button {
+      width: 95%;
+      padding: 12px;
+      margin-top: 10px;
+      background: #00c9a7;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #00a68c;
+      transform: scale(1.05);
+      cursor: pointer;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 14px;
+      text-align: left;
+    }
+
+    footer {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #ddd;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+  <div class="box">
+
+    <h2>💪 AI Smart Fitness & Study Tracker</h2>
+
+    <input type="number" id="study" placeholder="Study Hours">
+    <input type="number" id="exercise" placeholder="Exercise Minutes">
+    <input type="number" id="sleep" placeholder="Sleep Hours">
+
+    <input type="number" id="weight" placeholder="Weight (kg)">
+    <input type="number" id="height" placeholder="Height (cm)">
+
+    <input type="number" id="water" placeholder="Water Intake (liters)">
+
+    <button onclick="calculate()">Check Status</button>
+
+    <h3 id="result"></h3>
+
+    <footer>Designed by Atharva 🚀</footer>
+
+  </div>
+</div>
+
+<script>
+function calculate() {
+
+  let study = document.getElementById("study").value;
+  let exercise = document.getElementById("exercise").value;
+  let sleep = document.getElementById("sleep").value;
+  let weight = document.getElementById("weight").value;
+  let height = document.getElementById("height").value;
+  let water = document.getElementById("water").value;
+
+  let score = 0;
+  let suggestion = "";
+
+  // Score logic
+  if (study >= 4 && study <= 8) score += 3;
+  else suggestion += "⚠️ Improve study balance<br>";
+
+  if (exercise >= 30) score += 3;
+  else suggestion += "🏃 Do more exercise<br>";
+
+  if (sleep >= 6 && sleep <= 8) score += 4;
+  else suggestion += "😴 Maintain proper sleep<br>";
+
+  // BMI
+  let bmi = weight / ((height/100) * (height/100));
+  let bmiStatus = "";
+
+  if (bmi < 18.5) bmiStatus = "Underweight";
+  else if (bmi < 25) bmiStatus = "Normal";
+  else bmiStatus = "Overweight";
+
+  // Water
+  if (water < 2) suggestion += "💧 Drink more water<br>";
+
+  // Food suggestion
+  let food = "";
+  if (bmiStatus == "Underweight") food = "Eat protein-rich food 🍗🥛";
+  else if (bmiStatus == "Normal") food = "Maintain balanced diet 🥗";
+  else food = "Avoid junk food 🍔";
+
+  // Daily Challenge
+  let challenges = [
+    "Walk 5000 steps 🚶",
+    "Drink 3L water 💧",
+    "Study 2 hours without distraction 📚",
+    "Do 20 pushups 💪",
+    "Sleep before 11 PM 🌙"
+  ];
+
+  let challenge = challenges[Math.floor(Math.random() * challenges.length)];
+
+  // Final status
+  let status = "";
+  if (score >= 8) status = "Excellent 👍";
+  else if (score >= 5) status = "Moderate ⚠️";
+  else status = "Poor ❌";
+
+  document.getElementById("result").innerHTML =
+    "📊 Score: " + score + "/10<br>" +
+    "Status: " + status + "<br><br>" +
+    "🧍 BMI: " + bmi.toFixed(1) + " (" + bmiStatus + ")<br>" +
+    "🍽️ Food Advice: " + food + "<br>" +
+    "🎯 Daily Challenge: " + challenge + "<br><br>" +
+    suggestion;
+}
+</script>
+
+</body>
+</html>
